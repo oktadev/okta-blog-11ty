@@ -1,23 +1,23 @@
 ---
-title: "Prepare for Post-Quantum Identity Today by Moving from SAML to OIDC"
+title: "Future-Proof Your Apps Now for Post-Quantum Identity with OpenID Connect"
 author: alisa-duncan
 by: advocate
 communities: [security]
-description: "Quantum computing puts today's signature algorithms at risk. Compare SAML and OIDC, and learn how to migrate your apps from SAML to OIDC."
+description: "Compare SAML vs OIDC for post-quantum crypto agility, and follow our 5-step guide to migrate your apps before quantum threats arrive."
 tags: [saml, oidc, sso, identity, authentication, security]
 type: awareness
-image: 
+image: post-quantum-identity/social.jpg
 ---
 
-Quantum computers that can break today's public key cryptography don't exist yet. Governments are planning anyway. In early December 2026, the US National Security Agency (NSA) [told operators of national security systems to accelerate their transition to post-quantum cryptography](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). In a joint statement, the NSA and two partner agencies said the recent advances "do not present an immediate and widespread threat." So there's no need to panic. There's every reason to plan, though, because your sign-in flow leans on digital signatures, and changing signing keys across every app you run takes a long time.
+Quantum computers that can break today's public key cryptography don't exist yet. Governments are planning anyway. In early December 2026, the US National Security Agency (NSA) [told operators of national security systems to accelerate their transition to post-quantum cryptography](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). In a joint statement, the NSA and two partner agencies "do not present an immediate and widespread threat." So there's no need to panic. There's every reason to plan, though, because your sign-in flow leans on digital signatures, and changing signing keys across every app you run takes a long time.
 
-A tweet that made the rounds captured the mood:
+A tweet about unrotated API keys and a "post-quantum by Friday" deadline captured the mood:
 
 https://twitter.com/i/status/2128566343259828613
 
 Is that this upcoming Friday or last Friday? Are you done yet? ⏳😱 
 
-Jokes aside, the hard part isn't picking an algorithm. It's changing keys in every place that holds a copy, so we have actionable steps we can take now to prepare for a post-quantum computing world.
+Jokes aside, the hard part isn't picking an algorithm. It's changing keys in every place that holds a copy. The good news is you can take actionable steps now to prepare for a post-quantum world.
 
 In this post, we'll look at why post-quantum cryptography (PQC) matters for identity, how Security Assertion Markup Language (SAML) and OpenID Connect (OIDC) compare, and why we recommend moving to OIDC. Then we'll walk through a migration and close with next steps for app builders, software vendors, and IT admins who configure single sign-on (SSO).
 
@@ -29,7 +29,7 @@ Most sign-in security relies on public-key cryptography, such as Rivest-Shamir-A
 
 You may have heard of "harvest now, decrypt later," in which attackers store encrypted traffic today to decrypt it later. That's an encryption problem. Identity has a different one. A sign-in token expires quickly, so there's nothing worth harvesting. The risk is forgery. Your identity provider (IdP) intentionally publishes its public signing key. If a quantum computer can work backward from that public key to the private one, an attacker could mint tokens that every app trusting your IdP accepts.
 
-So what do we do today? The NSA's advice boils down to [knowing where you rely on public key cryptography and being able to swap algorithms later](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). That second part is called crypto agility, and it's where SAML and OIDC start to look different.
+So what do we do today? The NSA's advice boils down to [knowing where you rely on public key cryptography and being able to swap algorithms later](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). We call that second part crypto agility, and it's where SAML and OIDC start to look different.
 
 ## How SAML and OIDC work for single sign-on (SSO)
 
@@ -50,7 +50,7 @@ There are no villains in this protocol story, but there are trade-offs in implem
 
 **Pros**: Mature, widely supported across enterprise SaaS, well understood by IT admins, and sometimes the only option for older apps
 
-**Cons**: XML signature handling is tricky to get right, the protocol centers on browser redirects so it's awkward for mobile apps, browser-based apps, and APIs, and each app usually keeps its own copy of your IdP's certificate, often uploaded by hand
+**Cons**: XML signature handling is tricky to get right, the protocol centers on browser redirects so it's awkward for mobile apps, browser-based apps, and APIs, and each app usually keeps its own copy of your IdP's certificate
 
 <!-- omit from toc -->
 ### OIDC pros and cons {.no_toc}
@@ -174,7 +174,7 @@ The threat isn't here today, but the migration lead time is. OIDC doesn't make y
     </td>
 </tr>
 <tr>
-    <td>SaaS vendors (ISVs)</td>
+    <td>SaaS vendors</td>
     <td markdown="span">
     **Ship OIDC support in your Okta Integration Network (OIN) listing**<br/>
     You can list apps with OIDC, SAML, or both. With SAML, each customer typically copies their IdP's signing certificate into your app, so when algorithms change, every customer has to update it, and your validation code follows. With OIDC, your app finds each customer's keys on its own, as long as your code refreshes them. This guide to [building and publishing a Cross App Access app in the OIN](/blog/2026/07/06/submit-oin-xaa) shows both paths side by side.
