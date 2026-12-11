@@ -72,6 +72,22 @@ const speakerdeck = (id, width = 600) => {
   return `<div class="grid justify-center m-4"><iframe class="speakerdeck-iframe" style="border: 0px none; background: rgba(0, 0, 0, 0.1) padding-box; margin: 0px; padding: 0px; border-radius: 6px; box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 40px; width: ${width}px; height: ${height}px;" src="https://speakerdeck.com/player/${id}" title="Speaker Deck" allowfullscreen="true" data-ratio="${ratio}" frameborder="0"></iframe></div>`;
 };
 
+// Takes the post URL as copied from the address bar, whose slug ends in
+// "-share-123...-xxxx" (or ugcPost/activity). A feed/update URL, an embed URL
+// or a bare URN works too, since the type and id are all that's read. A bare
+// number is assumed to be a "share"; write "ugcPost:123..." when it isn't. LinkedIn
+// gives no way to size the frame to its content, so the height is a guess and
+// long posts need a taller one. Single-line output for the same markdown
+// reason as `update`.
+const linkedin = (url, h) => {
+  const match = /(?:(share|ugcPost|activity)[-:])?(\d{15,})/.exec(url || "");
+  if (!match) return "";
+  const type = match[1] || "share";
+  const height = h || 400;
+
+  return `<div class="grid grid-cols-1 mx-4 my-12"><iframe class="justify-self-center max-w-full" style="width: 504px" height="${height}" src="https://www.linkedin.com/embed/feed/update/urn:li:${type}:${match[2]}" title="Embedded LinkedIn post" frameborder="0" allowfullscreen></iframe></div>`;
+};
+
 export default {
   // .eleventy.js appends the posts collection to every shortcode call, so a
   // short call lands it in the title, width or height slot; keep only values
@@ -83,5 +99,11 @@ export default {
     return youtube(id, t, w, h);
   },
   speakerdeck: (id, w) => speakerdeck(id, w),
+  linkedin: (urn, ...rest) => {
+    const [h] = rest.map((v) =>
+      typeof v === "string" || typeof v === "number" ? v : undefined,
+    );
+    return linkedin(urn, h);
+  },
   update: (updated, postsCollection) => update(updated, postsCollection),
 };
