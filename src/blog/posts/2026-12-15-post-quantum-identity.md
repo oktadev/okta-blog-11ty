@@ -9,7 +9,7 @@ type: awareness
 image: post-quantum-identity/social.jpg
 ---
 
-Quantum computers that can break today's public key cryptography don't exist yet. Governments are planning anyway. In early December 2026, the US National Security Agency (NSA) [told operators of national security systems to accelerate their transition to post-quantum cryptography](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). In a joint statement, the NSA and two partner agencies "do not present an immediate and widespread threat." So there's no need to panic. There's every reason to plan, though, because your sign-in flow leans on digital signatures, and changing signing keys across every app you run takes a long time.
+Quantum computers that can break today's public key cryptography don't exist yet. Governments are planning anyway. In early December 2026, the US National Security Agency (NSA) [told operators of national security systems to accelerate their transition to post-quantum cryptography](https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html). In a joint statement, the NSA and two partner agencies said the recent advances "do not present an immediate and widespread threat." So there's no need to panic. There's every reason to plan, though, because your sign-in flow leans on digital signatures, and changing signing keys across every app you run takes a long time.
 
 A tweet about unrotated API keys and a "post-quantum by Friday" deadline captured the mood:
 
@@ -25,7 +25,7 @@ In this post, we'll look at why post-quantum cryptography (PQC) matters for iden
 
 ## Why post-quantum cryptography matters for authentication and identity
 
-Most sign-in security relies on public-key cryptography, such as Rivest-Shamir-Adleman (RSA) and elliptic-curve cryptography. A large enough quantum computer would break both. The National Institute of Standards and Technology (NIST) finalized the first three post-quantum standards in 2024, using algorithms designed to resist quantum computers. You can [read all about them](https://csrc.nist.gov/projects/post-quantum-cryptography) if you want to impress someone at a party. NIST plans to [retire the vulnerable algorithms by 2035](https://csrc.nist.gov/pubs/ir/8547/final), and US national security systems have tighter deadlines.
+Most sign-in security relies on public-key cryptography, such as Rivest-Shamir-Adleman (RSA) and elliptic-curve cryptography. A large enough quantum computer would break both. The National Institute of Standards and Technology (NIST) finalized the first three post-quantum standards in 2024, using algorithms designed to resist quantum computers. You can [learn all about them](https://csrc.nist.gov/projects/post-quantum-cryptography) if you want to impress someone at a party. NIST plans to [retire the vulnerable algorithms by 2035](https://csrc.nist.gov/pubs/ir/8547/final), and US national security systems have tighter deadlines.
 
 You may have heard of "harvest now, decrypt later," in which attackers store encrypted traffic today to decrypt it later. That's an encryption problem. Identity has a different one. A sign-in token expires quickly, so there's nothing worth harvesting. The risk is forgery. Your identity provider (IdP) intentionally publishes its public signing key. If a quantum computer can work backward from that public key to the private one, an attacker could mint tokens that every app trusting your IdP accepts.
 
@@ -41,7 +41,7 @@ Most apps sign users in with one of two protocols. Let's go over them at a high 
 
 Both end with a signed statement about the user. How that statement travels is what matters for PQC.
 
-## SAML vs. OIDC: pros and cons
+## The pros and cons of SAML versus OIDC
 
 There are no villains in this protocol story, but there are trade-offs in implementation and in security posture. Okta supports both, and plenty of production systems run on SAML today. Here's the honest scoop.
 
@@ -69,7 +69,11 @@ Let's be upfront: neither protocol is quantum-safe today. Both typically sign wi
 
 When your app gets the ID token directly from the provider, the OIDC spec says Transport Layer Security (TLS) server validation "MAY be used to validate the issuer in place of checking the token signature" ([section 3.1.3.7](https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation)). 
 
-[Aaron Parecki explains what that means for PQC](https://www.linkedin.com/posts/aaronparecki_how-do-we-make-our-id-tokens-post-quantum-share-7534695379401891840-5obm/): upgrade your TLS to post-quantum algorithms, which you need to do anyway, and you don't have to wait for every token library to learn new signature algorithms. Most SAML deployments can't do this, because the assertion travels through the browser and the signature is the only thing vouching for it.
+[Aaron Parecki](/blog/authors/aaron-parecki) explains what that means for PQC:
+
+{% linkedin "7534695379401891840-5obm" %}
+
+The takeaway is to upgrade your TLS to post-quantum algorithms, which you need to do anyway, and you don't have to wait for every token library to learn new signature algorithms. Most SAML deployments can't do this, because the assertion travels through the browser and the signature is the only thing vouching for it.
 
 ---
 
