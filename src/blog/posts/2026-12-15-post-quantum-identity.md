@@ -3,7 +3,7 @@ title: "Future-Proof Your Apps Now for Post-Quantum Identity with OpenID Connect
 author: alisa-duncan
 by: advocate
 communities: [security]
-description: "Compare SAML vs OIDC for post-quantum crypto agility, and follow our 5-step guide to migrate your apps before quantum threats arrive."
+description: "Compare SAML vs OIDC for post-quantum crypto agility, and follow our guide to migrate your apps before quantum threats arrive."
 tags: [saml, oidc, sso, identity, authentication, security]
 type: awareness
 image: post-quantum-identity/social.jpg
@@ -18,6 +18,8 @@ https://twitter.com/i/status/2128566343259828613
 Is that this upcoming Friday or last Friday? Are you done yet? ⏳😱 
 
 Jokes aside, the hard part isn't picking an algorithm. It's changing keys in every place that holds a copy. The good news is you can take actionable steps now to prepare for a post-quantum world.
+
+Moving from SAML to OIDC isn't new advice. [People have championed it for years](/blog/2019/07/30/saml-whats-behind-sso/). Now there's a big new reason to migrate, so maybe this is the nudge to make it happen. 
 
 In this post, we'll look at why post-quantum cryptography (PQC) matters for identity, how Security Assertion Markup Language (SAML) and OpenID Connect (OIDC) compare, and why we recommend moving to OIDC. Then we'll walk through a migration and close with next steps for app builders, software vendors, and IT admins who configure single sign-on (SSO).
 
@@ -37,7 +39,7 @@ Most apps sign users in with one of two protocols. Let's go over them at a high 
 
 **SAML** is an [XML-based standard from 2005](https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html). Your app (the service provider, or SP) sends the user to the IdP. After sign-in, the IdP sends a signed XML assertion back through the user's browser, and the app checks the signature using the IdP's certificate.
 
-**OIDC** is an identity layer on top of OAuth 2.0, and its [core specification was finalized in 2014](https://openid.net/specs/openid-connect-core-1_0.html). Your app sends the user to the provider to sign in, then retrieves the signed ID token by calling the provider directly rather than receiving it via a browser redirect. The provider publishes its public keys at a standard URL so that apps can look them up on their own.
+**OIDC** is an identity layer on top of OAuth 2.0, and its [core specification finalized in 2014](https://openid.net/specs/openid-connect-core-1_0.html). Your app sends the user to the provider to sign in, then retrieves the signed ID token by calling the provider directly rather than receiving it via a browser redirect. The provider publishes its public keys at a standard URL so that apps can look them up on their own.
 
 Both end with a signed statement about the user. How that statement travels is what matters for PQC.
 
@@ -73,7 +75,7 @@ When your app gets the ID token directly from the provider, the OIDC spec says T
 
 {% linkedin "7534695379401891840-5obm" %}
 
-The takeaway is to upgrade your TLS to post-quantum algorithms, which you need to do anyway, and you don't have to wait for every token library to learn new signature algorithms. Most SAML deployments can't do this, because the assertion travels through the browser and the signature is the only thing vouching for it.
+The takeaway: upgrade your TLS to post-quantum algorithms, which you need to do anyway, and you don't have to wait for every token library to learn new signature algorithms. Most SAML deployments can't do this, because the assertion travels through the browser and the signature is the only thing vouching for it.
 
 ---
 
@@ -87,6 +89,10 @@ OIDC apps re-fetch the provider's public keys from a published URL. In SAML, som
 
 OIDC apps choose their signing algorithm when they register with the provider. Once your provider and library support PQC algorithms, switching is mostly a matter of configuration. The spec's default is RSA-based, so it's worth checking what your apps use today.
 
+You shouldn't treat signing algorithms as one and done; treat them as a setting. Even if you move to a NIST-recommended algorithm today, you might have to change it again. Anthropic recently published research on the math behind two of the NIST algorithms. [Independent cryptographers who reviewed it](https://cirg.org/statements/1/) say it doesn't threaten the standards today, but they still recommend "designing agile systems so that individual schemes can be replaced quickly if the need arises." 
+
+For SAML connections, that means doing the certificate update dance in every app each time guidelines update. We must remain agile, crypto agile that is, to keep up with the latest PQC advances. The algorithm isn't what's future-proof; the protocol is. Algorithms will keep changing, but with OIDC, swapping is a settings change and not a larger-scale implementation process.
+
 ---
 
 **Know the fine print** 
@@ -97,7 +103,7 @@ The TLS shortcut only covers ID tokens your app fetches directly. Tokens passed 
 
 ## How to migrate from SAML to OIDC
 
-Good news: nobody's holding you to have this done by last Friday. Here's a path for a typical web app, and you can adapt it to your tech stack.
+Good news: nobody's holding you to having this done by last Friday. Here's a path for a typical web app, and you can adapt it to your tech stack.
 
 ### Inventory your SAML apps and signing certificates
 
