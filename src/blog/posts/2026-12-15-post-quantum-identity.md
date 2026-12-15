@@ -1,5 +1,5 @@
 ---
-title: "Future-Proof Your Apps Now for Post-Quantum Identity with OpenID Connect"
+title: "Future-Proof Your Apps Now for Post-Quantum Identity with OIDC"
 author: alisa-duncan
 by: advocate
 communities: [security]
@@ -19,15 +19,15 @@ Is that this upcoming Friday or last Friday? Are you done yet? ⏳😱
 
 Jokes aside, the hard part isn't picking an algorithm. It's changing keys in every place that holds a copy. The good news is you can take actionable steps now to prepare for a post-quantum world.
 
-Moving from SAML to OIDC isn't new advice. [People have championed it for years](/blog/2019/07/30/saml-whats-behind-sso/). Now there's a big new reason to migrate, so maybe this is the nudge to make it happen. 
+Moving from Security Assertion Markup Language (SAML) to OpenID Connect (OIDC) isn't new advice. We've recommended using OIDC when you can, and [SAML when you must](/blog/2019/07/30/saml-whats-behind-sso/). Now there's a big new reason to migrate, so maybe this is the nudge to make it happen. 
 
-In this post, we'll look at why post-quantum cryptography (PQC) matters for identity, how Security Assertion Markup Language (SAML) and OpenID Connect (OIDC) compare, and why we recommend moving to OIDC. Then we'll walk through a migration and close with next steps for app builders, software vendors, and IT admins who configure single sign-on (SSO).
+In this post, we'll look at why post-quantum cryptography (PQC) matters for identity, how SAML and OIDC compare, and why we recommend moving to OIDC. Then we'll walk through a migration and close with next steps for app builders, software vendors, and IT admins who configure single sign-on (SSO).
 
 [[toc]]
 
 ## Why post-quantum cryptography matters for authentication and identity
 
-Most sign-in security relies on public-key cryptography, such as Rivest-Shamir-Adleman (RSA) and elliptic-curve cryptography. A large enough quantum computer would break both. The National Institute of Standards and Technology (NIST) finalized the first three post-quantum standards in 2024, using algorithms designed to resist quantum computers. You can [learn all about them](https://csrc.nist.gov/projects/post-quantum-cryptography) if you want to impress someone at a party. NIST plans to [retire the vulnerable algorithms by 2035](https://csrc.nist.gov/pubs/ir/8547/final), and US national security systems have tighter deadlines.
+Most sign-in security relies on public-key cryptography, such as Rivest-Shamir-Adleman (RSA) and elliptic-curve cryptography. A large enough quantum computer would break both. The National Institute of Standards and Technology (NIST) finalized the first three post-quantum standards in 2024, using algorithms designed to resist quantum computers. You can learn all about [NIST's post-quantum cryptography standards](https://csrc.nist.gov/projects/post-quantum-cryptography) if you want to impress someone at a party. NIST plans to [retire the vulnerable algorithms by 2035](https://csrc.nist.gov/pubs/ir/8547/final), and US national security systems have tighter deadlines.
 
 You may have heard of "harvest now, decrypt later," in which attackers store encrypted traffic today to decrypt it later. That's an encryption problem. Identity has a different one. A sign-in token expires quickly, so there's nothing worth harvesting. The risk is forgery. Your identity provider (IdP) intentionally publishes its public signing key. If a quantum computer can work backward from that public key to the private one, an attacker could mint tokens that every app trusting your IdP accepts.
 
@@ -125,7 +125,7 @@ Most SAML ideas have an OIDC counterpart. This table helps when you translate co
 
 ### Register your OIDC app and replace SAML sign-in
 
-Register your app as an OIDC client in your IdP. The settings are the same across providers: a web application type, the authorization code grant, and your redirect URIs. Redirect URIs are where the provider sends users after sign-in; they replace your SAML assertion consumer service URL.
+[Register your app as an OIDC client](https://developer.okta.com/docs/guides/create-an-app-integration/openidconnect/main/) in your IdP. The settings are the same across providers: a web application type, the authorization code grant, and your redirect URIs. Redirect URIs are where the provider sends users after sign-in; they replace your SAML assertion consumer service URL.
 
 Then swap the sign-in code in your app. These steps apply to any tech stack:
 
@@ -137,7 +137,7 @@ Then swap the sign-in code in your app. These steps apply to any tech stack:
 
 Here's how the pieces fit together:
 
-{% img {src: "post-quantum-identity/oidc-sign-in-sequence.svg", alt: "The user opens your app, which sends them to the OIDC provider to sign in. The provider sends the user back to your app with a short-lived code. Your app then requests the signed ID token directly from the provider and signs the user in.", header: "800"} %}
+{% img {src: "post-quantum-identity/oidc-sign-in-sequence.svg", alt: "The OIDC authorization code flow: the provider sends the user back to your app with a short-lived code, and your app exchanges it directly with the provider for a signed ID token.", header: "800"} %}
 
 {#
 Tweak the diagram on https://mermaid.live/ with the following content
@@ -159,7 +159,7 @@ Start a sign-in from your app. You should land on your IdP's sign-in page and co
 
 ### Migrate SAML attributes to OIDC claims
 
-Your SAML attribute statements need homes in OIDC claims. Check that everything your app reads from the old assertion is available in OIDC, and configure any custom claims in your IdP. Keep the ID token lean, though. Put the essentials, like the user ID and email, in the token, and fetch the rest from your provider's UserInfo endpoint instead of stuffing every SAML attribute in.
+Your SAML attribute statements need homes in OIDC claims. Check that everything your app reads from the old assertion is available in OIDC, and [configure any custom claims](https://support.okta.com/help/s/article/How-to-add-custom-attributes-of-user-profile-as-claims-in-token) in your IdP. Keep the ID token lean, though. Put the essentials, like the user ID and email, in the token, and fetch the rest from your provider's [UserInfo endpoint](/blog/2017/08/01/oidc-primer-part-3/) instead of stuffing every SAML attribute in.
 
 ### Cut over from SAML to OIDC in stages
 
@@ -168,10 +168,10 @@ Don't flip everything at once. Put the OIDC login behind a feature flag, test wi
 Before you ship, confirm these basics:
 
 * Use TLS 1.3 and turn on the post-quantum hybrid key exchange your stack offers, per the [NSA's interim guidance](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF)
-* Validate the issuer, audience, expiration, and nonce claims on every ID token
+* [Validate the issuer, audience, expiration, and nonce claims](https://developer.okta.com/docs/guides/validate-id-tokens/main/) on every ID token
 * Keep your OIDC library up to date so you pick up new algorithms when your IdP supports them
 
-## Start preparing for post-quantum identity security
+## Next steps for post-quantum identity: builders, vendors, and IT admins
 
 The threat isn't here today, but the migration lead time is. OIDC doesn't make you quantum-safe on its own, but it leaves you with fewer keys to chase and a smoother switch when PQC signatures arrive. Here's where to start, depending on your role:
 
@@ -187,7 +187,7 @@ The threat isn't here today, but the migration lead time is. OIDC doesn't make y
     <td>SaaS vendors</td>
     <td markdown="span">
     **Ship OIDC support in your Okta Integration Network (OIN) listing**<br/>
-    You can list apps with OIDC, SAML, or both. With SAML, each customer typically copies their IdP's signing certificate into your app, so when algorithms change, every customer has to update it, and your validation code follows. With OIDC, your app finds each customer's keys on its own, as long as your code refreshes them. This guide to [building and publishing a Cross App Access app in the OIN](/blog/2026/07/06/submit-oin-xaa) shows both paths side by side.
+    You can list apps with OIDC, SAML, or both. With SAML, each customer typically copies their IdP's signing certificate into your app, so when algorithms change, every customer has to update it, and your validation code follows. With OIDC, your app finds each customer's keys on its own, as long as your code refreshes them. This guide to [building and publishing a Cross App Access app in the OIN](/blog/2026/07/06/submit-oin-xaa) covers both paths.
     </td>
 </tr>
 <tr>
