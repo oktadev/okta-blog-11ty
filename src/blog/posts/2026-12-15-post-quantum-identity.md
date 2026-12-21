@@ -212,6 +212,7 @@ If you want a place to try this out, sign up for the [Okta Integrator Free Plan]
 
 I hope you feel ready to start your SAML-to-OIDC plan. If you enjoyed this post, you may like the following:
 
+ * [Okta's path to post-quantum cryptography readiness](https://www.okta.com/blog/identity-security/post-quantum-cryptography-readiness/)
  * [It's Time to Evolve Authentication Security](/blog/2025/08/06/authentication-identity-security)
  * [How Authentication and Authorization Work for SPAs](/blog/2023/04/04/spa-auth-tokens)
  * [Enabling Cross App Access for SAML-Based Resource Apps](/blog/2026/07/03/cross-app-access-saml)
