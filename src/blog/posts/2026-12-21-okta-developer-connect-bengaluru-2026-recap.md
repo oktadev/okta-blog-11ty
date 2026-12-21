@@ -2,7 +2,7 @@
 title: "Okta Developer Connect Bengaluru 2026 Recap"
 author: akanksha-bhasin
 by: advocate
-communities: [security, javascript, devops]
+communities: [security, javascript]
 description: "A recap of Okta Developer Connect Bengaluru 2026, where developers explored why identity is the missing control plane for AI agents."
 tags: [ai, agentic-ai, xaa, mcp, oauth, identity]
 image: okta-developer-connect-bengaluru-2026-recap/social.jpg
@@ -21,7 +21,9 @@ The argument that ran through the day was that identity is that missing control 
 
 ## Building the identity control plane for AI agents
 
-The technical sessions moved from the problem to the protocols that address it. The first showed why agents can't safely run on borrowed authority, from human credentials and shared service accounts to long-lived API keys, and how **[registering each agent as its own principal](/docs/guides/xaa-agent-to-app/main/)**, with an owner and access that never exceeds the owner's, keeps every action traceable to both the agent and the user. The next focused on access between applications. Today, most connections an agent makes depend on a user clicking "Allow" on a consent screen, which leaves behind approvals people don't fully understand and connections IT can't see or revoke. **[Cross App Access (XAA)](/blog/2025/06/23/enterprise-ai)** moves that decision to the enterprise identity provider (IdP): after the user signs in with single sign-on (SSO), the requesting app asks the IdP for an Identity Assertion JWT Authorization Grant (ID-JAG), a short-lived signed JSON Web Token (JWT) that the IdP issues only if admin policy allows the connection. The result is no consent screens, no static keys, and a delegation chain that records the user, the agent, and the approved scopes.
+The technical sessions moved from the problem to the protocols that address it. The first showed why agents can't safely run on borrowed authority, from human credentials and shared service accounts to long-lived API keys, and how **[registering each agent as its own principal](/docs/guides/xaa-agent-to-app/main/)**, with an owner and access that never exceeds the owner's, keeps every action traceable to both the agent and the user.
+
+The next focused on access between applications. Today, most connections an agent makes depend on a user clicking "Allow" on a consent screen, which leaves behind approvals people don't fully understand and connections IT can't see or revoke. **[Cross App Access (XAA)](/blog/2025/06/23/enterprise-ai)** moves that decision to the enterprise identity provider (IdP): after the user signs in with single sign-on (SSO), the requesting app asks the IdP for an Identity Assertion JWT Authorization Grant (ID-JAG), a short-lived signed JSON Web Token (JWT) that the IdP issues only if admin policy allows the connection. The result is no consent screens, no static keys, and a delegation chain that records the user, the agent, and the approved scopes.
 
 From there, the sessions brought the same pattern to MCP, where the problem multiplies, because every remote MCP server is its own OAuth protected resource. With the **[Enterprise-Managed Authorization](https://github.com/modelcontextprotocol/ext-auth)** extension, a user signs in once, and the MCP client gets a scoped token for each server through the IdP. We walked through the **[TypeScript MCP SDK tutorial](/blog/2026/10/09/typescript-mcp-sdk-cross-app-access)** end-to-end, and attendees then ran the complete flow themselves on **[xaa.dev](/blog/2026/01/20/xaa-dev-playground)**, exchanging a token for an ID-JAG and calling an API and an MCP server from their own laptops.
 
@@ -43,9 +45,9 @@ Throughout the event, attendees shared how they work through a short, conversati
 
 ## Key takeaways and resources to keep building
 
-<div style="max-width: 800px; margin: 0 auto;">{% img {src: "okta-developer-connect-bengaluru-2026-recap/audience-odc-blr.jpg", alt: "A full room of attendees at Okta Developer Connect Bengaluru 2026", widths: [800, 1600], sizes: "(max-width: 800px) 100vw, 800px"} %}</div>
-
 Attendees left with more than slides. They had a framework for reviewing any agent design in the Blueprint's four questions, a standards-based way to replace consent screens and static keys with Cross App Access, design principles for MCP servers that language models can use well, and hands-on experience running the full flow themselves. Many stayed well after the closing remarks to work through their own use cases with Okta engineers, product managers, designers, researchers, and developer advocates. The questions we heard had moved from "what does AI mean for identity?" to "how do I put agent identity, delegated authorization, and runtime governance into production?"
+
+<div style="max-width: 800px; margin: 0 auto;">{% img {src: "okta-developer-connect-bengaluru-2026-recap/audience-odc-blr.jpg", alt: "A full room of attendees at Okta Developer Connect Bengaluru 2026", widths: [800, 1600], sizes: "(max-width: 800px) 100vw, 800px"} %}</div>
 
 If you missed the event, here's how to follow the same path:
 
@@ -54,6 +56,7 @@ If you missed the event, here's how to follow the same path:
 - Register an agent with the **[agent-to-app guide](/docs/guides/xaa-agent-to-app/main/)**
 - Build it yourself with the **[TypeScript MCP SDK tutorial](/blog/2026/10/09/typescript-mcp-sdk-cross-app-access)**
 - Explore **[Okta for AI Agents](https://www.okta.com/products/govern-ai-agent-identity/)** and its **[documentation](https://help.okta.com/oie/en-us/content/topics/ai-agents/ai-agents-home.htm)**
+- Sign up for an **[Okta Integrator Free Plan](https://developer.okta.com/signup/)** org to build and test your own integrations
 
 Thank you to our speakers, our volunteers, and everyone who joined us in Bengaluru.
 
